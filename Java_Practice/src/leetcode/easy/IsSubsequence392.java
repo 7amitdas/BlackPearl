@@ -10,16 +10,15 @@ package leetcode.easy;
 public class IsSubsequence392 {
 
 	public boolean isSubsequence(String s, String t) {
-		char[] charArr = s.toCharArray();
 		int idxTraversed = 0;
 		int charFound = 0;
 
-		if (s == null || "".trim().equals(s)) {
+		if (s == null || s.isEmpty()) {
 			return true;
 		}
 
-		for (int i = 0; i < charArr.length; i++) {
-			int resultIdx = t.indexOf(charArr[i], idxTraversed);
+		for (int i = 0; i < s.length(); i++) {
+			int resultIdx = t.indexOf(s.charAt(i), idxTraversed);
 			if (resultIdx != -1) {
 				idxTraversed = resultIdx + 1;
 				charFound++;
@@ -42,5 +41,10 @@ public class IsSubsequence392 {
 		String t2 = "ahbgdc";
 		boolean isSubSeq2 = p.isSubsequence(s2, t2);
 		System.out.println(isSubSeq2);
+		
+		String s3 = "";
+		String t3 = "ahbgdc";
+		boolean isSubSeq3 = p.isSubsequence(s3, t3);
+		System.out.println(isSubSeq3);
 	}
 }
